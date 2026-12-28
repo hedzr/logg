@@ -1,5 +1,9 @@
 # HISTORY / CHANGELOG
 
+- v0.9.12
+  - added `Level.IsEnabled()` as a shorthand
+  - upgrade deps & security patch
+
 - v0.9.11
   - upgrade deps & security patch
 
