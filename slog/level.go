@@ -70,7 +70,8 @@ func RegisterLevel(levelValue Level, title string, opts ...RegOpt) error {
 		return fmt.Errorf("the title %q has been used for %q", title, l)
 	}
 
-	var pack = regPack{clr: color.NoColor,
+	pack := regPack{
+		clr:     color.NoColor,
 		bg:      color.NoColor,
 		treatAs: MaxLevel,
 	}
@@ -188,6 +189,11 @@ func RegWithPrintToErrorDevice(b ...bool) RegOpt {
 // Note that the levels are ordinal: PanicLevel (0) .. DebugLevel (5)
 // .. OffLevel (7), AlwaysLevel (8), OKLevel (9) .. MaxLevel (dyn).
 func (level Level) Enabled(ctx context.Context, testingLevel Level) bool {
+	_ = ctx
+	return level.levelEnabled(testingLevel)
+}
+
+func (level Level) levelEnabled(testingLevel Level) bool {
 	if level == OffLevel || testingLevel == OffLevel {
 		return false
 	}
@@ -201,6 +207,10 @@ func (level Level) Enabled(ctx context.Context, testingLevel Level) bool {
 		testingLevel = l
 	}
 	return level >= testingLevel
+}
+func (level Level) IsEnabled() bool { return level.levelEnabled(level) }
+func (s *Entry) IsLevelEnabled(testingLevel Level) bool {
+	return testingLevel.levelEnabled(testingLevel)
 }
 
 // Convert the Level to a string. eg. PanicLevel becomes "panic".
@@ -245,7 +255,7 @@ func (level *Level) UnmarshalJSON(text []byte) error {
 
 func (level Level) MarshalJSON() ([]byte, error) {
 	b, err := level.MarshalText()
-	return []byte(fmt.Sprintf("%q", string(b))), err
+	return fmt.Appendf(nil, "%q", string(b)), err
 }
 
 // UnmarshalText implements encoding.TextUnmarshaler.
