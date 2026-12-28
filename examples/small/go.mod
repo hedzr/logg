@@ -6,7 +6,7 @@ replace github.com/hedzr/logg => ../../
 
 require (
 	github.com/hedzr/is v0.9.12
-	github.com/hedzr/logg v0.9.10
+	github.com/hedzr/logg v0.9.12
 )
 
 require (

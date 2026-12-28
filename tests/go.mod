@@ -4,7 +4,7 @@ go 1.26.0
 
 replace github.com/hedzr/logg => ../
 
-require github.com/hedzr/logg v0.9.10
+require github.com/hedzr/logg v0.9.12
 
 require (
 	github.com/hedzr/is v0.9.12 // indirect
